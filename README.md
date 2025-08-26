@@ -22,10 +22,10 @@ This project uses [`next/font`](https://nextjs.org/docs/app/building-your-applic
 
 ## To Do
 
-[x] Dropdown borough search
-[x] Click out of insurance badges in search
-[x] Expand to see all insurances in results (pop-up on mouse over of "+x more"?)
-[x] Sort by column
-[x] Faster provider load speeds
-[ ] Ensure rate columns are accurate to intent
-[x] Better pagination (first page, last page, etc.)
+- [x] Dropdown borough search
+- [x] Click out of insurance badges in search
+- [x] Expand to see all insurances in results (pop-up on mouse over of "+x more"?)
+- [x] Sort by column
+- [x] Faster provider load speeds
+- [ ] Ensure rate columns are accurate to intent
+- [x] Better pagination (first page, last page, etc.)
