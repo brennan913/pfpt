@@ -245,10 +245,10 @@ export function ProviderSearch({
             </div>
 
             <div className="flex flex-col gap-2">
-              <Label>Degrees/Certifications</Label>
+              <Label>Degrees</Label>
               <Select value="" onValueChange={(value) => addDegree(value)}>
                 <SelectTrigger>
-                  <SelectValue placeholder="Add degrees/certifications" />
+                  <SelectValue placeholder="Add degrees" />
                 </SelectTrigger>
                 <SelectContent>
                   {availableDegrees.map((degree) => (

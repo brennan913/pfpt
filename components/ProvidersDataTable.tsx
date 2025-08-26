@@ -315,11 +315,6 @@ export function ProvidersDataTable({
                           {formatDegrees(practitioner.degrees)}
                         </div>
                       )}
-                      {practitioner.cert && (
-                        <div className="text-xs text-muted-foreground">
-                          Cert: {practitioner.cert}
-                        </div>
-                      )}
                     </div>
                   </TableCell>
                   <TableCell>
