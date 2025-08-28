@@ -84,7 +84,16 @@ const getCachedDegrees = unstable_cache(
           },
         },
       },
-      orderBy: { name: "asc" },
+      orderBy: [
+        {
+          practitioners: {
+          _count: "desc"
+          }
+        },
+        {
+          name: "asc"
+        }
+      ],
     });
   },
   ["available-degrees"],
