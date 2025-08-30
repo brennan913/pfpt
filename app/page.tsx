@@ -2,9 +2,15 @@
 
 import { useState, useCallback, useEffect, useRef, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
+import dynamic from "next/dynamic";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { ProviderSearch } from "@/components/ProviderSearch";
 import { ProvidersDataTable } from "@/components/ProvidersDataTable";
+
+const MapView = dynamic(() => import("@/components/MapView"), {
+  ssr: false,
+});
+
 import {
   getPractitioners,
   SearchFilters,
@@ -219,6 +225,7 @@ function ProvidersPageContent() {
           />
         </div>
       </div>
+      <MapView/>
     </div>
   );
 }
