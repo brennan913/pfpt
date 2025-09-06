@@ -177,8 +177,9 @@ export function ProviderSearch({
       </CardHeader>
       <CardContent>
         <div className="space-y-4">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div className="flex flex-col gap-2">
+          {/* All search fields in a single row */}
+          <div className="flex flex-wrap gap-4 items-end">
+            <div className="flex flex-col gap-2 min-w-[180px]">
               <Label htmlFor="name">Provider Name</Label>
               <Input
                 id="name"
@@ -189,8 +190,7 @@ export function ProviderSearch({
                 }
               />
             </div>
-
-            <div className="flex flex-col gap-2">
+            <div className="flex flex-col gap-2 min-w-[150px]">
               <Label htmlFor="borough">Borough</Label>
               <Select
                 value={filters.borough || ""}
@@ -213,8 +213,7 @@ export function ProviderSearch({
                 </SelectContent>
               </Select>
             </div>
-
-            <div className="flex flex-col gap-2">
+            <div className="flex flex-col gap-2 min-w-[120px]">
               <Label htmlFor="zip">ZIP Code</Label>
               <Input
                 id="zip"
@@ -225,10 +224,7 @@ export function ProviderSearch({
                 }
               />
             </div>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="flex flex-col gap-2">
+            <div className="flex flex-col gap-2 min-w-[180px]">
               <Label>Insurance Plans</Label>
               <Select value="" onValueChange={(value) => addInsurance(value)}>
                 <SelectTrigger>
@@ -243,8 +239,7 @@ export function ProviderSearch({
                 </SelectContent>
               </Select>
             </div>
-
-            <div className="flex flex-col gap-2">
+            <div className="flex flex-col gap-2 min-w-[150px]">
               <Label>Degrees</Label>
               <Select value="" onValueChange={(value) => addDegree(value)}>
                 <SelectTrigger>

@@ -18,50 +18,6 @@ import {
 } from "@/app/actions/practitioners";
 import { Search } from "lucide-react";
 
-// export function SearchPage() {
-//   return (
-//     <div className="flex h-screen">
-//       {/* Sidebar for search results */}
-//       {/* <div className="w-1/3 max-w-md border-r border-gray-200 overflow-y-auto">
-//         <h2 className="p-4 text-xl font-bold">Search Results</h2>
-//         <table className="w-full border-collapse">
-//           <thead>
-//             <tr className="bg-gray-100">
-//               <th className="p-2 border">Name</th>
-//               <th className="p-2 border">Address</th>
-//             </tr>
-//           </thead>
-//           <tbody>
-//             <tr>
-//               <td className="p-2 border">Coffee Shop</td>
-//               <td className="p-2 border">123 Main St</td>
-//             </tr>
-//             <tr>
-//               <td className="p-2 border">Library</td>
-//               <td className="p-2 border">456 Elm St</td>
-//             </tr>
-//           </tbody>
-//         </table> */}
-//         <ProvidersDataTable
-//             practitioners={practitioners}
-//             total={total}
-//             currentPage={currentPage}
-//             totalPages={totalPages}
-//             onPageChange={handlePageChange}
-//             onSort={handleSort}
-//             currentSort={currentSort}
-//             isLoading={isLoading}
-//           />
-//       </div>
-
-//       {/* Map takes remaining space */}
-//       <div className="flex-1">
-//         <MapView />
-//       </div>
-//     </div>
-//   );
-// }
-
 function ProvidersPageContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -242,44 +198,9 @@ function ProvidersPageContent() {
     );
   }
 
-  // return (
-  //   <div className="min-h-screen bg-background">
-  //     <div className="container mx-auto px-4 py-8">
-  //       <div className="space-y-6">
-  //         <div className="text-center space-y-2">
-  //           <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
-  //             Find Pelvic Floor Physical Therapists in the NYC Area
-  //           </h1>
-  //         </div>
-
-  //         <ProviderSearch
-  //           onSearch={handleSearch}
-  //           isLoading={isLoading}
-  //           initialFilters={currentFilters}
-  //         />
-
-  //         <div className="flex h-screen">
-  //           <ProvidersDataTable
-  //             practitioners={practitioners}
-  //             total={total}
-  //             currentPage={currentPage}
-  //             totalPages={totalPages}
-  //             onPageChange={handlePageChange}
-  //             onSort={handleSort}
-  //             currentSort={currentSort}
-  //             isLoading={isLoading}
-  //           />
-  //         </div>
-  //         <div className="flex-1">
-  //           <MapView />
-  //         </div>
-  //       </div>
-  //     </div>
-  //   </div>
-  // );
   return (
   <div className="min-h-screen bg-background">
-    <div className="container mx-auto px-4 py-8">
+  <div className="w-full px-2 py-8">
       <div className="space-y-6">
         <div className="text-center space-y-2">
           <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
@@ -294,9 +215,9 @@ function ProvidersPageContent() {
         />
 
         {/* Main flex row for sidebar + map */}
-        <div className="flex h-[70vh] min-h-[500px] gap-4">
+        <div className="flex min-h-[500px] gap-4">
           {/* Sidebar: Data Table */}
-          <div className="w-full max-w-md flex-shrink-0">
+          <div className="w-full max-w-3xl flex-shrink-0">
             <ProvidersDataTable
               practitioners={practitioners}
               total={total}
@@ -308,9 +229,13 @@ function ProvidersPageContent() {
               isLoading={isLoading}
             />
           </div>
-          {/* Map fills remaining space */}
-          <div className="flex-1 min-w-0 h-full">
-            <MapView />
+          {/* Map fills remaining space in a Card */}
+          <div className="flex-1 min-w-0 h-full flex">
+            <div className="w-full h-full flex">
+              <div className="w-full h-full rounded-lg overflow-hidden bg-card shadow">
+                <MapView />
+              </div>
+            </div>
           </div>
         </div>
       </div>
