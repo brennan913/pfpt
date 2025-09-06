@@ -275,7 +275,6 @@ export function ProvidersDataTable({
                   </SortableHeader>
                 </TableHead>
                 <TableHead>Contact</TableHead>
-                <TableHead>Location</TableHead>
                 <TableHead>
                   <SortableHeader
                     field="insurance_count"
@@ -315,6 +314,9 @@ export function ProvidersDataTable({
                           {formatDegrees(practitioner.degrees)}
                         </div>
                       )}
+                      <div className="text-sm">
+                        {formatAddress(practitioner)}  
+                      </div>
                     </div>
                   </TableCell>
                   <TableCell>
@@ -338,14 +340,6 @@ export function ProvidersDataTable({
                           </a>
                         </div>
                       )}
-                    </div>
-                  </TableCell>
-                  <TableCell>
-                    <div className="flex items-start">
-                      <MapPin className="w-3 h-3 mr-1 mt-0.5 flex-shrink-0" />
-                      <div className="text-sm">
-                        {formatAddress(practitioner)}
-                      </div>
                     </div>
                   </TableCell>
                   <TableCell>
