@@ -13,6 +13,10 @@ npx prisma migrate dev
 ## import .xlsx data
 npx tsx scripts/import-excel.ts data.xlsx
 
+## start the server
+export DATABASE_URL="postgresql://brennanmcmanus:@localhost:5432/pfpt_db"
+npm run dev
+
 ## TODO
 - make it so running dev does all of this
 - make it so it only does it when needed
