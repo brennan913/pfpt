@@ -4,7 +4,7 @@ import { useState, useEffect, useCallback } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import {
   Select,
   SelectContent,
@@ -19,12 +19,13 @@ import {
   getAvailableInsurances,
   getAvailableDegrees,
 } from "@/app/actions/practitioners";
-import { ShareButton } from "@/components/ShareButton";
 
 interface ProviderSearchProps {
   onSearch: (filters: SearchFilters) => void;
   isLoading?: boolean;
   initialFilters?: SearchFilters;
+  total: number;
+  currentSort: { field: string; direction: string };
 }
 
 interface Insurance {
@@ -64,6 +65,8 @@ export function ProviderSearch({
   onSearch,
   isLoading,
   initialFilters = {},
+  total,
+  currentSort,
 }: ProviderSearchProps) {
   const [filters, setFilters] = useState<SearchFilters>(initialFilters);
   const [availableInsurances, setAvailableInsurances] = useState<Insurance[]>(
@@ -171,9 +174,21 @@ export function ProviderSearch({
 
   return (
     <Card className="mb-6">
-      <CardHeader className="flex flex-row items-center justify-between">
-        <CardTitle>Search</CardTitle>
-        <ShareButton />
+      <CardHeader>
+        <CardTitle>Healthcare Providers</CardTitle>
+        <CardDescription>
+          <div className="flex items-center gap-2 flex-wrap">
+            <span>
+              Found {total} provider{total !== 1 ? "s" : ""} • Sorted by{" "}
+              {currentSort.field === "name"
+                ? "Provider Name"
+                : currentSort.field === "insurance_count"
+                ? "Insurance Count"
+                : "Self-Pay Rates"}{" "}
+              ({currentSort.direction === "asc" ? "A-Z" : "Z-A"})
+            </span>
+          </div>
+        </CardDescription>
       </CardHeader>
       <CardContent>
         <div className="space-y-4">

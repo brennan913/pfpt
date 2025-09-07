@@ -212,6 +212,8 @@ function ProvidersPageContent() {
           onSearch={handleSearch}
           isLoading={isLoading}
           initialFilters={currentFilters}
+          total={total}
+          currentSort={currentSort}
         />
 
         {/* Main flex row for sidebar + map */}

@@ -35,6 +35,7 @@ import {
   SortDirection,
   SortOptions,
 } from "@/app/actions/practitioners";
+import { ShareButton } from "@/components/ShareButton";
 import { Pagination } from "@/components/Pagination";
 
 // Update the type to match your relational data
@@ -247,20 +248,7 @@ export function ProvidersDataTable({
   }
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>Healthcare Providers</CardTitle>
-        <CardDescription>
-          Found {total} provider{total !== 1 ? "s" : ""} • Sorted by{" "}
-          {currentSort.field === "name"
-            ? "Provider Name"
-            : currentSort.field === "insurance_count"
-            ? "Insurance Count"
-            : "Self-Pay Rates"}{" "}
-          ({currentSort.direction === "asc" ? "A-Z" : "Z-A"})
-        </CardDescription>
-      </CardHeader>
-      <CardContent>
+    <div>
         <div className="rounded-md border">
           <Table>
             <TableHeader>
@@ -388,7 +376,6 @@ export function ProvidersDataTable({
           onPageChange={onPageChange}
           isLoading={isLoading}
         />
-      </CardContent>
-    </Card>
+    </div>
   );
 }
