@@ -174,11 +174,11 @@ export function ProviderSearch({
 
   return (
     <Card className="mb-6">
-      <CardHeader>
-        <CardTitle>Healthcare Providers</CardTitle>
-        <CardDescription>
-          <div className="flex items-center gap-2 flex-wrap">
-            <span>
+      <CardContent>
+        <div className="flex flex-wrap gap-4 items-end mb-4">
+          <div className="flex flex-col gap-1 min-w-[260px]">
+            <div className="font-bold text-lg leading-tight">Healthcare Providers</div>
+            <div className="text-sm text-muted-foreground">
               Found {total} provider{total !== 1 ? "s" : ""} • Sorted by{" "}
               {currentSort.field === "name"
                 ? "Provider Name"
@@ -186,12 +186,8 @@ export function ProviderSearch({
                 ? "Insurance Count"
                 : "Self-Pay Rates"}{" "}
               ({currentSort.direction === "asc" ? "A-Z" : "Z-A"})
-            </span>
+            </div>
           </div>
-        </CardDescription>
-      </CardHeader>
-      <CardContent>
-        <div className="space-y-4">
           {/* All search fields in a single row */}
           <div className="flex flex-wrap gap-4 items-end">
             <div className="flex flex-col gap-2 min-w-[180px]">
@@ -270,6 +266,7 @@ export function ProviderSearch({
               </Select>
             </div>
           </div>
+  {/* End of flex row for info and search fields */}
 
           {/* Active Filters Section */}
           {activeFilterCount > 0 && (
