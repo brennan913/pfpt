@@ -114,10 +114,16 @@ function ProvidersPageContent() {
   // Create a query key that includes all search parameters
   const queryKey = ["practitioners", currentFilters, currentPage, currentSort];
 
+  const pageSize = 6;
+
   const { data, isLoading } = useQuery({
     queryKey,
     queryFn: () =>
-      getPractitioners(currentFilters, currentPage, 10, currentSort),
+      getPractitioners(
+        currentFilters,
+        currentPage,
+        pageSize,
+        currentSort),
     staleTime: 2 * 60 * 1000,
     gcTime: 5 * 60 * 1000,
     enabled: isInitialized,
@@ -134,7 +140,11 @@ function ProvidersPageContent() {
           currentSort,
         ],
         queryFn: () =>
-          getPractitioners(currentFilters, currentPage + 1, 10, currentSort),
+          getPractitioners(
+            currentFilters,
+            currentPage + 1,
+            pageSize,
+            currentSort),
         staleTime: 2 * 60 * 1000,
       });
     }
@@ -234,7 +244,7 @@ function ProvidersPageContent() {
           {/* Map fills remaining space in a Card */}
           <div className="flex-1 min-w-0 h-full flex">
             <div className="w-full h-full flex">
-              <div className="w-full h-full rounded-lg overflow-hidden bg-card shadow">
+              <div className="w-full h-full rounded-lg overflow-hidden bg-card shadow z-0">
                 <MapView />
               </div>
             </div>
