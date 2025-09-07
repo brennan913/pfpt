@@ -262,7 +262,6 @@ export function ProvidersDataTable({
                     Provider
                   </SortableHeader>
                 </TableHead>
-                <TableHead>Contact</TableHead>
                 <TableHead>
                   <SortableHeader
                     field="insurance_count"
@@ -305,29 +304,27 @@ export function ProvidersDataTable({
                       <div className="text-sm">
                         {formatAddress(practitioner)}  
                       </div>
-                    </div>
-                  </TableCell>
-                  <TableCell>
-                    <div className="space-y-1">
-                      {practitioner.phone && (
-                        <div className="flex items-center text-sm">
-                          <Phone className="w-3 h-3 mr-1" />
-                          {practitioner.phone}
-                        </div>
-                      )}
-                      {practitioner.website && (
-                        <div className="flex items-center text-sm">
-                          <Globe className="w-3 h-3 mr-1" />
-                          <a
-                            href={practitioner.website}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="text-blue-600 hover:underline"
-                          >
-                            Website
-                          </a>
-                        </div>
-                      )}
+                      <div className="space-y-1">
+                        {practitioner.phone && (
+                          <div className="flex items-center text-sm">
+                            <Phone className="w-3 h-3 mr-1" />
+                            {practitioner.phone}
+                          </div>
+                        )}
+                        {practitioner.website && (
+                          <div className="flex items-center text-sm">
+                            <Globe className="w-3 h-3 mr-1" />
+                            <a
+                              href={practitioner.website}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="text-blue-600 hover:underline"
+                            >
+                              Website
+                            </a>
+                          </div>
+                        )}
+                      </div>
                     </div>
                   </TableCell>
                   <TableCell>
