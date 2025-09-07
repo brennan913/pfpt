@@ -19,6 +19,7 @@ import {
   getAvailableInsurances,
   getAvailableDegrees,
 } from "@/app/actions/practitioners";
+import { ShareButton } from "./ShareButton";
 
 interface ProviderSearchProps {
   onSearch: (filters: SearchFilters) => void;
@@ -185,7 +186,7 @@ export function ProviderSearch({
                 : currentSort.field === "insurance_count"
                 ? "Insurance Count"
                 : "Self-Pay Rates"}{" "}
-              ({currentSort.direction === "asc" ? "A-Z" : "Z-A"})
+              ({currentSort.direction === "asc" ? "low to high" : "high to low"})
             </div>
           </div>
           {/* All search fields in a single row */}
@@ -250,21 +251,7 @@ export function ProviderSearch({
                 </SelectContent>
               </Select>
             </div>
-            <div className="flex flex-col gap-2 min-w-[150px]">
-              <Label>Degrees</Label>
-              <Select value="" onValueChange={(value) => addDegree(value)}>
-                <SelectTrigger>
-                  <SelectValue placeholder="Add degrees" />
-                </SelectTrigger>
-                <SelectContent>
-                  {availableDegrees.map((degree) => (
-                    <SelectItem key={degree.id} value={degree.name}>
-                      {degree.name} ({degree._count.practitioners})
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
+            <ShareButton/>
           </div>
   {/* End of flex row for info and search fields */}
 
