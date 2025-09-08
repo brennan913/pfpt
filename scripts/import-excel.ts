@@ -268,6 +268,14 @@ function extractInsuranceCompanies(insuranceText: string): string[] {
 }
 
 async function importExcelData(filePath: string) {
+  // Delete all existing records before import
+  console.log("Deleting all existing records...");
+  await prisma.practitionerDegree.deleteMany({});
+  await prisma.practitionerInsurance.deleteMany({});
+  await prisma.practitioner.deleteMany({});
+  await prisma.insurance.deleteMany({});
+  await prisma.degree.deleteMany({});
+
   console.log("Reading Excel file...");
   const workbook = XLSX.readFile(filePath);
   const sheetName = workbook.SheetNames[0];

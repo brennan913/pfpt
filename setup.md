@@ -4,6 +4,7 @@ npm install
 
 ## install postgres
 brew install postgresql
+
 ## start postgres server
 brew services start postgresql
 
@@ -11,10 +12,12 @@ brew services start postgresql
 npx prisma migrate dev
 
 ## import .xlsx data
+export DATABASE_URL="postgresql://brennanmcmanus:@localhost:5432/
 npx tsx scripts/import-excel.ts data.xlsx
 
 ## start the server
-export DATABASE_URL="postgresql://brennanmcmanus:@localhost:5432/pfpt_db"
+export DATABASE_URL="postgresql://brennanmcmanus:@localhost:5432/
+pfpt_db"
 npm run dev
 
 ## TODO
