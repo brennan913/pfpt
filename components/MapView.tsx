@@ -38,6 +38,8 @@ const blueIcon = new L.Icon({
   shadowSize: [41, 41],
 });
 
+const mapboxToken = process.env.NEXT_PUBLIC_MAPBOX_TOKEN;
+
 export default function MapView({ practitioners = [], selectedProviderId, onSelectProvider }: MapViewProps) {
   // Default center: if practitioners exist, center on first; else fallback
   const defaultCenter = practitioners.length && practitioners[0].lat && practitioners[0].long
@@ -53,8 +55,8 @@ export default function MapView({ practitioners = [], selectedProviderId, onSele
     >
       {/* Base map layer */}
       <TileLayer
-        url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-        attribution='&copy; <a href="https://osm.org/copyright">OpenStreetMap</a> contributors'
+        url={`https://api.mapbox.com/styles/v1/mapbox/streets-v12/tiles/{z}/{x}/{y}?access_token=${mapboxToken}`}
+        attribution='&copy; <a href="https://www.mapbox.com/about/maps/">Mapbox</a> &copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>'
       />
 
       {/* Markers for each practitioner */}
