@@ -19,6 +19,8 @@ import {
 import { Search } from "lucide-react";
 
 function ProvidersPageContent() {
+  // Track which provider is selected (clicked)
+  const [selectedProviderId, setSelectedProviderId] = useState<string | null>(null);
   const router = useRouter();
   const searchParams = useSearchParams();
   const queryClient = useQueryClient();
@@ -254,6 +256,8 @@ function ProvidersPageContent() {
               onSort={handleSort}
               currentSort={currentSort}
               isLoading={isLoading}
+              selectedProviderId={selectedProviderId}
+              onSelectProvider={setSelectedProviderId}
             />
           </div>
           {/* Map fills remaining space in a Card */}

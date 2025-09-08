@@ -78,6 +78,8 @@ interface ProvidersDataTableProps {
   onSort: (sort: SortOptions) => void;
   currentSort: SortOptions;
   isLoading?: boolean;
+  selectedProviderId?: string | null;
+  onSelectProvider?: (id: string) => void;
 }
 
 // Sortable header component
@@ -206,6 +208,8 @@ export function ProvidersDataTable({
   onSort,
   currentSort,
   isLoading,
+  selectedProviderId,
+  onSelectProvider,
 }: ProvidersDataTableProps) {
   const formatAddress = (practitioner: PractitionerWithRelations) => {
     const parts = [
@@ -290,7 +294,16 @@ export function ProvidersDataTable({
             </TableHeader>
             <TableBody>
               {practitioners.map((practitioner) => (
-                <TableRow key={practitioner.id}>
+                <TableRow
+                  key={practitioner.id}
+                  onClick={() => onSelectProvider && onSelectProvider(practitioner.id)}
+                  className={
+                    "cursor-pointer transition-colors " +
+                    (selectedProviderId === practitioner.id
+                      ? "outline outline-2 outline-gray-400 outline-offset-[-2px] bg-muted"
+                      : "hover:bg-muted")
+                  }
+                >
                   <TableCell>
                     <div>
                       <div className="font-medium">

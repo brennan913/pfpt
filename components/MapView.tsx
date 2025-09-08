@@ -44,9 +44,6 @@ export default function MapVixew({ practitioners = [] }: MapViewProps) {
         (p) =>
           p.lat != null && p.long != null ? (
             <Marker key={p.id} position={[p.lat, p.long]}>
-              <Popup>
-                {p.name || "Practitioner"}
-              </Popup>
             </Marker>
           ) : null
       )}
