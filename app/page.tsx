@@ -264,11 +264,14 @@ function ProvidersPageContent() {
           <div className="flex-1 min-w-0 h-full flex">
             <div className="w-full h-full flex">
               <div className="w-full h-full rounded-lg overflow-hidden bg-card shadow z-0">
-                <MapView practitioners={allPractitioners.map(p => ({
-                  ...p,
-                  lat: p.lat === null ? undefined : p.lat,
-                  long: p.long === null ? undefined : p.long,
-                }))} />
+                <MapView
+                  practitioners={allPractitioners.map(p => ({
+                    ...p,
+                    lat: p.lat === null ? undefined : p.lat,
+                    long: p.long === null ? undefined : p.long,
+                  }))}
+                  selectedProviderId={selectedProviderId}
+                />
               </div>
             </div>
           </div>

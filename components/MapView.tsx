@@ -11,16 +11,33 @@ interface Practitioner {
 
 type MapViewProps = {
   practitioners?: Practitioner[];
+  selectedProviderId?: string | number | null;
 };
 
 // Fix default icon issue in React-Leaflet
-L.Icon.Default.mergeOptions({
-  iconRetinaUrl: require("leaflet/dist/images/marker-icon-2x.png"),
-  iconUrl: require("leaflet/dist/images/marker-icon.png"),
+
+// Custom marker icons
+const grayIcon = new L.Icon({
+  iconUrl: "/leaflet-markers/marker-icon-grey.png",
+  iconRetinaUrl: "/leaflet-markers/marker-icon-2x-grey.png",
   shadowUrl: require("leaflet/dist/images/marker-shadow.png"),
+  iconSize: [25, 41],
+  iconAnchor: [12, 41],
+  popupAnchor: [1, -34],
+  shadowSize: [41, 41],
 });
 
-export default function MapVixew({ practitioners = [] }: MapViewProps) {
+const blueIcon = new L.Icon({
+  iconUrl: "/leaflet-markers/marker-icon-yellow.png",
+  iconRetinaUrl: "/leaflet-markers/marker-icon-2x-blue.png",
+  shadowUrl: require("leaflet/dist/images/marker-shadow.png"),
+  iconSize: [25, 41],
+  iconAnchor: [12, 41],
+  popupAnchor: [1, -34],
+  shadowSize: [41, 41],
+});
+
+export default function MapView({ practitioners = [], selectedProviderId }: MapViewProps) {
   // Default center: if practitioners exist, center on first; else fallback
   const defaultCenter = practitioners.length && practitioners[0].lat && practitioners[0].long
     ? [practitioners[0].lat, practitioners[0].long]
@@ -43,7 +60,12 @@ export default function MapVixew({ practitioners = [] }: MapViewProps) {
       {practitioners.map(
         (p) =>
           p.lat != null && p.long != null ? (
-            <Marker key={p.id} position={[p.lat, p.long]}>
+            <Marker
+              key={p.id}
+              position={[p.lat, p.long]}
+              icon={selectedProviderId === p.id ? blueIcon : grayIcon}
+              zIndexOffset={selectedProviderId === p.id ? 1000 : 0}
+            >
             </Marker>
           ) : null
       )}
