@@ -24,13 +24,13 @@ export default function MapVixew({ practitioners = [] }: MapViewProps) {
   // Default center: if practitioners exist, center on first; else fallback
   const defaultCenter = practitioners.length && practitioners[0].lat && practitioners[0].long
     ? [practitioners[0].lat, practitioners[0].long]
-    : [40.7857, -73.9639];
+    : [40.7128, -74.0061];
 
   console.log(practitioners.length);
   return (
     <MapContainer 
       center={defaultCenter as [number, number]}
-      zoom={10}
+      zoom={10.5}
       style={{ height: "100vh", width: "100%" }}
     >
       {/* Base map layer */}

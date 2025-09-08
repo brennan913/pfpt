@@ -194,9 +194,23 @@ function ProvidersPageContent() {
   );
 
   const practitioners = data?.practitioners || [];
-  console.log("practitioners:", practitioners);
   const total = data?.total || 0;
   const totalPages = data?.totalPages || 0;
+
+  // Fetch all practitioners for the map (ignoring pagination)
+  const { data: allData } = useQuery({
+    queryKey: ["all-practitioners", currentFilters, currentSort],
+    queryFn: () =>
+      getPractitioners(
+        currentFilters,
+        1,
+        1000, // Large page size to get all
+        currentSort
+      ),
+    enabled: isInitialized,
+    staleTime: 2 * 60 * 1000,
+  });
+  const allPractitioners = allData?.practitioners || [];
 
   // Don't render until initialized
   if (!isInitialized) {
@@ -246,7 +260,11 @@ function ProvidersPageContent() {
           <div className="flex-1 min-w-0 h-full flex">
             <div className="w-full h-full flex">
               <div className="w-full h-full rounded-lg overflow-hidden bg-card shadow z-0">
-                <MapView practitioners={practitioners} />
+                <MapView practitioners={allPractitioners.map(p => ({
+                  ...p,
+                  lat: p.lat === null ? undefined : p.lat,
+                  long: p.long === null ? undefined : p.long,
+                }))} />
               </div>
             </div>
           </div>
