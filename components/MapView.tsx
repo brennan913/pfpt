@@ -2,6 +2,17 @@ import { MapContainer, TileLayer, Marker, Popup } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 import L from "leaflet";
 
+interface Practitioner {
+  id: string | number;
+  name?: string;
+  lat?: number;
+  long?: number;
+}
+
+type MapViewProps = {
+  practitioners?: Practitioner[];
+};
+
 // Fix default icon issue in React-Leaflet
 L.Icon.Default.mergeOptions({
   iconRetinaUrl: require("leaflet/dist/images/marker-icon-2x.png"),
@@ -9,11 +20,17 @@ L.Icon.Default.mergeOptions({
   shadowUrl: require("leaflet/dist/images/marker-shadow.png"),
 });
 
-export default function MapView() {
+export default function MapVixew({ practitioners = [] }: MapViewProps) {
+  // Default center: if practitioners exist, center on first; else fallback
+  const defaultCenter = practitioners.length && practitioners[0].lat && practitioners[0].long
+    ? [practitioners[0].lat, practitioners[0].long]
+    : [40.7857, -73.9639];
+
+  console.log(practitioners.length);
   return (
     <MapContainer 
-      center={[51.505, -0.09]} 
-      zoom={13} 
+      center={defaultCenter as [number, number]}
+      zoom={10}
       style={{ height: "100vh", width: "100%" }}
     >
       {/* Base map layer */}
@@ -22,12 +39,17 @@ export default function MapView() {
         attribution='&copy; <a href="https://osm.org/copyright">OpenStreetMap</a> contributors'
       />
 
-      {/* Marker with popup */}
-      <Marker position={[51.505, -0.09]}>
-        <Popup>
-          A pretty CSS3 popup. <br /> Easily customizable.
-        </Popup>
-      </Marker>
+      {/* Markers for each practitioner */}
+      {practitioners.map(
+        (p) =>
+          p.lat != null && p.long != null ? (
+            <Marker key={p.id} position={[p.lat, p.long]}>
+              <Popup>
+                {p.name || "Practitioner"}
+              </Popup>
+            </Marker>
+          ) : null
+      )}
     </MapContainer>
   );
 }

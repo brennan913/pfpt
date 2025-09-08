@@ -205,6 +205,8 @@ export async function getPractitioners(
           zip: true,
           website: true,
           cert: true,
+          lat: true,
+          long: true,
           selfPayInitial: true,
           selfPayFollowUp: true,
           degrees: {

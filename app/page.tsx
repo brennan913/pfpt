@@ -194,6 +194,7 @@ function ProvidersPageContent() {
   );
 
   const practitioners = data?.practitioners || [];
+  console.log("practitioners:", practitioners);
   const total = data?.total || 0;
   const totalPages = data?.totalPages || 0;
 
@@ -245,7 +246,7 @@ function ProvidersPageContent() {
           <div className="flex-1 min-w-0 h-full flex">
             <div className="w-full h-full flex">
               <div className="w-full h-full rounded-lg overflow-hidden bg-card shadow z-0">
-                <MapView />
+                <MapView practitioners={practitioners} />
               </div>
             </div>
           </div>

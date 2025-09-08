@@ -175,7 +175,7 @@ export function ProviderSearch({
 
   return (
   <Card className="mb-4">
-      <CardContent>
+  <CardContent className="p-3 sm:p-4">
         <div className="flex flex-wrap gap-2 items-end mb-2">
           <div className="flex flex-col gap-1 min-w-[260px]">
             <div className="font-bold text-lg leading-tight">Healthcare Providers</div>
