@@ -449,6 +449,26 @@ async function main() {
     process.exit(1);
   }
 
+  // Prompt for confirmation before deleting all records
+  const readline = await import('readline');
+  const rl = readline.createInterface({
+    input: process.stdin,
+    output: process.stdout,
+  });
+  await new Promise<void>((resolve) => {
+    rl.question(
+      '\x1b[31mWARNING: This will DELETE ALL existing practitioners, degrees, and insurances before import.\x1b[0m\nType YES to continue: ',
+      (answer) => {
+        if (answer.trim() !== 'YES' && answer.trim() !== 'yes') {
+          console.log('Aborted. No changes made.');
+          process.exit(0);
+        }
+        rl.close();
+        resolve();
+      }
+    );
+  });
+
   await importExcelData(filePath);
 }
 
