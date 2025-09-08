@@ -12,6 +12,7 @@ interface Practitioner {
 type MapViewProps = {
   practitioners?: Practitioner[];
   selectedProviderId?: string | number | null;
+  onSelectProvider?: (id: string | number) => void;
 };
 
 // Fix default icon issue in React-Leaflet
@@ -37,7 +38,7 @@ const blueIcon = new L.Icon({
   shadowSize: [41, 41],
 });
 
-export default function MapView({ practitioners = [], selectedProviderId }: MapViewProps) {
+export default function MapView({ practitioners = [], selectedProviderId, onSelectProvider }: MapViewProps) {
   // Default center: if practitioners exist, center on first; else fallback
   const defaultCenter = practitioners.length && practitioners[0].lat && practitioners[0].long
     ? [practitioners[0].lat, practitioners[0].long]
@@ -65,6 +66,9 @@ export default function MapView({ practitioners = [], selectedProviderId }: MapV
               position={[p.lat, p.long]}
               icon={selectedProviderId === p.id ? blueIcon : grayIcon}
               zIndexOffset={selectedProviderId === p.id ? 1000 : 0}
+              eventHandlers={onSelectProvider ? {
+                click: () => onSelectProvider(p.id)
+              } : undefined}
             >
             </Marker>
           ) : null

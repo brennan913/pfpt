@@ -271,6 +271,15 @@ function ProvidersPageContent() {
                     long: p.long === null ? undefined : p.long,
                   }))}
                   selectedProviderId={selectedProviderId}
+                  onSelectProvider={(id) => {
+                    setSelectedProviderId(String(id));
+                    // Find the index of the selected provider in allPractitioners
+                    const idx = allPractitioners.findIndex(p => String(p.id) === String(id));
+                    if (idx !== -1) {
+                      const newPage = Math.floor(idx / pageSize) + 1;
+                      setCurrentPage(newPage);
+                    }
+                  }}
                 />
               </div>
             </div>
