@@ -174,9 +174,9 @@ export function ProviderSearch({
   }, 0);
 
   return (
-    <Card className="mb-6">
+  <Card className="mb-4">
       <CardContent>
-        <div className="flex flex-wrap gap-4 items-end mb-4">
+        <div className="flex flex-wrap gap-2 items-end mb-2">
           <div className="flex flex-col gap-1 min-w-[260px]">
             <div className="font-bold text-lg leading-tight">Healthcare Providers</div>
             <div className="text-sm text-muted-foreground">
@@ -190,7 +190,7 @@ export function ProviderSearch({
             </div>
           </div>
           {/* All search fields in a single row */}
-          <div className="flex flex-wrap gap-4 items-end">
+          <div className="flex flex-wrap gap-2 items-end">
             <div className="flex flex-col gap-2 min-w-[180px]">
               <Label htmlFor="name">Provider Name</Label>
               <Input
