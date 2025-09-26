@@ -159,7 +159,7 @@ function ProvidersPageContent() {
     }
   }, [data, prefetchNextPage]);
 
-  // UPDATED: Only reset page for actual search changes, not URL updates
+  // Only reset page for actual search changes, not URL updates
   const handleSearch = useCallback(
     (filters: SearchFilters) => {
       // Check if filters actually changed

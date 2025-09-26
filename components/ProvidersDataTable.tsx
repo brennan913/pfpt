@@ -38,7 +38,6 @@ import {
 import { ShareButton } from "@/components/ShareButton";
 import { Pagination } from "@/components/Pagination";
 
-// Update the type to match your relational data
 interface PractitionerWithRelations {
   id: string;
   firstName: string | null;
