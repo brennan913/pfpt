@@ -1,31 +1,44 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Pelvic Floor Physical Therapy Patient Aid
+lorum ipsum this uses data collected by weil cornell researchers to improve process of finding a pfpt. Intended to serve as a clinical tool
 
 ## Getting Started
-
 First, run the development server:
 
+### Install node and dependencies
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+$ brew install node
+$ npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Install postgres
+```bash
+brew install postgresql
+```
+### Start postgres server
+```bash
+brew services start postgresql
+# note the postgres url this uses
+```
 
+### Apply exisiting migrations for the schema
+```bash
+npx prisma migrate dev
+```
+
+### Import .xlsx data
+```bash
+export DATABASE_URL="<your postgres url>"
+npx tsx scripts/import-excel.ts data.xlsx
+```
+
+### Start the server
+```bash
+export DATABASE_URL="<your postgres url>"
+npm run dev
+```
+
+### Start searching!
+Open [http://localhost:3000](http://localhost:3000) with your browser to access the search tool.
+
+### Making changes
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## To Do
-
-- [x] Dropdown borough search
-- [x] Click out of insurance badges in search
-- [x] Expand to see all insurances in results (pop-up on mouse over of "+x more"?)
-- [x] Sort by column
-- [x] Faster provider load speeds
-- [ ] Ensure rate columns are accurate to intent
-- [x] Better pagination (first page, last page, etc.)

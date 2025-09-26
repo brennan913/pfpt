@@ -231,7 +231,7 @@ function ProvidersPageContent() {
   <div className="space-y-6">
         <div className="text-center space-y-2">
           <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
-            Find Pelvic Floor Physical Therapists in the NYC Area
+            NYC PFPT Search Tool
           </h1>
         </div>
 
