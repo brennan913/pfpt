@@ -2,7 +2,7 @@
 This search tool uses a Weil Cornell research database of pelvic floor physical therapists in the NYC area to streamline the process of finding a therapist that matches a patient's needs; including location, cost, and accepted insurance. This tool is intended to serve as a clinical aid when referring patients to pelvic floor physical therapy.
 
 ---
-Created by Nathan Ashe, PhD. and Helen Xu (Weil Cornell Medical College) and Brennan McManus.
+Created by Nathan Ashe, PhD. and Helen Xu (Weil Cornell Medical College) and Brennan McManus (Columbia Engineering).
 
 ## How to use
 ![search example](public/pfpt.png)
